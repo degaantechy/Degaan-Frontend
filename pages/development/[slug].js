@@ -7,6 +7,18 @@ import { developments, getDevelopmentCopy } from '../../lib/developments'
 import { trackAnalyticsEvent } from '../../lib/analytics'
 
 const EXTRA = {
+  'berbera-shoreline-villas': {
+    en: {
+      vision: 'Five villas on either side of a central café form one row along the Berbera shoreline, with living spaces and terraces opening towards the sea.',
+      features: ['Ten two-storey villas', 'Private pools and landscaped terraces', 'Sea-facing villa balconies', 'Individual vehicle gates and parking', 'Central café with an upper-floor balcony', 'Dedicated café parking from the access road'],
+      audience: 'Families and buyers looking for a private beachfront home in Berbera with a café within walking distance.',
+    },
+    so: {
+      vision: 'Shan guri ayaa dhinac kasta ka xiga cafeteria-da bartamaha. Dhammaantood waxay ku yaallaan hal saf oo xeebta Berbera la socda, iyadoo fadhiyada iyo barxaduhu badda u jeedaan.',
+      features: ['Toban guri oo laba dabaq ah', 'Barkado gaar ah iyo barxado dhir leh', 'Balakoonno badda u jeeda', 'Irid gaadhi iyo baarkin guri kasta', 'Cafeteria bartamaha ah oo leh balakoon sare', 'Baarkin cafeteria oo waddada laga soo galo'],
+      audience: 'Qoysaska iyo iibsadayaasha doonaya guri gaar ah oo xeebta Berbera ku yaal, una dhow cafeteria ay lug ku tagi karaan.',
+    },
+  },
   'berbera-bay-residences': {
     en: {
       vision: 'A coastal residential concept designed around resort-style living, sea access and a professionally managed shared environment.',
@@ -115,13 +127,13 @@ export default function DevelopmentDetail({ project }) {
           <dl className="development-facts">
             <div><dt>{language === 'so' ? 'Goobta' : 'Location'}</dt><dd>{copy.location}</dd></div>
             <div><dt>{language === 'so' ? 'Nooca' : 'Type'}</dt><dd>{copy.type}</dd></div>
-            <div><dt>{language === 'so' ? 'Qiimaha' : 'Indicative price range'}</dt><dd>{project.priceRange}</dd></div>
+            {project.priceRange && <div><dt>{language === 'so' ? 'Qiimaha' : 'Indicative price range'}</dt><dd>{project.priceRange}</dd></div>}
             <div><dt>{language === 'so' ? 'Marxaladda' : 'Stage'}</dt><dd>{language === 'so' ? 'Concept / pre-launch' : 'Concept / pre-launch'}</dd></div>
           </dl>
         </div>
       </header>
 
-      <div className="development-visual">
+      <div className={project.panoramicImage ? 'development-visual development-visual-panorama' : 'development-visual'}>
         <Image src={project.image} alt={copy.alt} fill priority sizes="100vw" />
       </div>
 
@@ -150,6 +162,22 @@ export default function DevelopmentDetail({ project }) {
           </div>
         </div>
       </section>
+
+      {project.gallery && (
+        <section className="subpage-section">
+          <div className="container">
+            <h2>{language === 'so' ? 'Sawirrada naqshadda' : 'Concept gallery'}</h2>
+            <div className="developments-grid development-gallery">
+              {project.gallery.map((item) => (
+                <figure key={item.image}>
+                  <Image src={item.image} alt={item[language] || item.en} width={1080} height={720} sizes="(max-width: 768px) 100vw, 400px" />
+                  <figcaption>{item[language] || item.en}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       <section className="subpage-section soft">
         <div className="container subpage-split">

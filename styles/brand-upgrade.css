@@ -366,6 +366,22 @@
 }
 
 .development-visual img { object-fit: cover; }
+.development-visual.development-visual-panorama {
+  aspect-ratio: 3 / 1;
+  min-height: 0;
+}
+.development-visual-panorama img { object-fit: contain; }
+.development-gallery { margin-top: 24px; }
+.development-gallery figure { margin: 0; }
+.development-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 12px;
+}
+.development-gallery figcaption { padding-top: 8px; }
 
 .concept-disclaimer {
   margin-top: 2rem;

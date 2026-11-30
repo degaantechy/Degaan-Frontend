@@ -34,10 +34,12 @@ export default function DevelopmentCard({ project, index, language, priority = f
             <p className="development-location">{copy.location}</p>
             <h3>{project.name}</h3>
           </div>
-          <p className="development-price">
-            <span>{language === 'so' ? 'Qiimaha' : 'Price range'}</span>
-            {project.priceRange}
-          </p>
+          {project.priceRange && (
+            <p className="development-price">
+              <span>{language === 'so' ? 'Qiimaha' : 'Price range'}</span>
+              {project.priceRange}
+            </p>
+          )}
         </div>
 
         <p className="development-description">{copy.description}</p>
