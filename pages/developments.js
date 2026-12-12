@@ -7,7 +7,7 @@ import { useLanguage } from '../contexts/LanguageContext'
 import { developments } from '../lib/developments'
 
 const SHOWROOM_PROJECTS = [
-  { name: 'Sareedo Court', english: 'Affordable family homes · Masala', somali: 'Guryo qoys oo la awoodi karo · Masala' },
+  { name: 'Berbera Shoreline Villas', english: '10 beachfront villas + sea-view café · Berbera Beach', somali: '10 guri xeebeed + cafeteria badda u jeedda · Xeebta Berbera' },
   { name: 'Berbera Bay Residences', english: 'Beachfront apartments + resort · Berbera Beach', somali: 'Apartments xeebeed iyo resort · Xeebta Berbera' },
   { name: 'Hargeisa Heights', english: 'G+7 city apartments · Hargeisa', somali: 'Apartments magaalada G+7 · Hargeysa' },
   { name: 'Damal Village', english: 'Bungalows + G+1 family village · East Hargeisa', somali: 'Tuulo qoys oo leh bungalows iyo G+1 · Bariga Hargeysa' },
