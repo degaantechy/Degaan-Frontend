@@ -75,6 +75,7 @@ export default function Header() {
         <nav id="primary-navigation" className={`nav ${menuOpen ? 'open' : ''}`}>
           <Link href="/developments" onClick={closeNavigation}>{t('header.developments')}</Link>
           <Link href="/properties" onClick={closeNavigation}>{t('header.buy')}</Link>
+          <Link href="/off-plan-homes" onClick={closeNavigation}>{language === 'so' ? 'Guryaha Off-Plan' : 'Off-Plan Homes'}</Link>
           <Link href="/construction" onClick={closeNavigation}>{language === 'so' ? 'Dhismaha' : 'Construction'}</Link>
           <Link href="/insights" onClick={closeNavigation}>{t('header.insights')}</Link>
           <Link href="/about" onClick={closeNavigation}>{language === 'so' ? 'Nagu Saabsan' : 'About'}</Link>
@@ -129,3 +130,4 @@ export default function Header() {
     </header>
   )
 }
+

@@ -7,6 +7,7 @@ function createSitemap() {
     '',
     '/developments',
     '/properties',
+    '/off-plan-homes',
     '/construction',
     '/construction-estimator',
     '/projects',
@@ -39,3 +40,4 @@ export async function getServerSideProps({ res }) {
 export default function Sitemap() {
   return null
 }
+

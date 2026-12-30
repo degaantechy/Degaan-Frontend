@@ -29,6 +29,7 @@ export default function Footer() {
               <li><Link href="/developments">{t('header.developments')}</Link></li>
               <li><Link href="/projects">{language === 'so' ? 'Shaqooyinka' : 'Selected Work'}</Link></li>
               <li><Link href="/properties">{t('header.buy')}</Link></li>
+              <li><Link href="/off-plan-homes">{language === 'so' ? 'Guryaha Off-Plan' : 'Off-Plan Homes'}</Link></li>
               <li><Link href="/insights">{t('header.insights')}</Link></li>
               <li><Link href="/about">{t('footer.about')}</Link></li>
               <li><Link href="/contact">{t('header.contact')}</Link></li>
@@ -65,3 +66,4 @@ export default function Footer() {
     </footer>
   )
 }
+
