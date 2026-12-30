@@ -18,7 +18,7 @@ const homes = [
     so: ['Fadhi iyo cunto furan oo leh dry kitchen', 'Jiko weyn iyo bakhaar dibadda ah', 'Saddex meelood oo baabuurta la dhigto'],
   },
   {
-    slug: 'simple-g1', name: 'Simple G+1', price: 120000, land: 200, bedrooms: 4, parking: 3,
+    slug: 'simple-g1', name: 'Simple G+1', price: 125000, land: 200, bedrooms: 4, parking: 3,
     image: '/images/off-plan/simple-g1.webp',
     en: ['Ground: open living, dining and kitchen; one bedroom and toilet', 'First floor: three bedrooms', 'Three car parking spaces and backyard seating'],
     so: ['Hoose: fadhi, cunto iyo jiko furan; hal qol jiif iyo musqul', 'Sare: saddex qol jiif', 'Saddex baarkin iyo fadhi daaradda dambe'],
