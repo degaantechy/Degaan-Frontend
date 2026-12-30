@@ -11,6 +11,13 @@ import { trackAnalyticsEvent } from '../lib/analytics'
 import { getAttribution } from '../lib/attribution'
 
 const firstValue = (value) => Array.isArray(value) ? value[0] : (value || '')
+const offPlanNames = {
+  'simple-bungalow': 'Simple Bungalow',
+  'luxury-bungalow': 'Luxury Bungalow',
+  'simple-g1': 'Simple G+1',
+  'luxury-g1': 'Luxury G+1',
+  general: 'Off-Plan Homes',
+}
 
 export default function Contact() {
   const router = useRouter()
@@ -20,6 +27,8 @@ export default function Contact() {
   const projectSlug = firstValue(router.query.project)
   const service = firstValue(router.query.service)
   const propertyId = firstValue(router.query.property)
+  const offPlanSlug = firstValue(router.query.offplan)
+  const offPlanName = offPlanNames[offPlanSlug] || ''
   const project = developments.find((item) => item.slug === projectSlug)
 
   const serviceLabels = {
@@ -43,8 +52,8 @@ export default function Contact() {
   const formContext = {
     projectSlug,
     projectLabel: project?.name || projectSlug,
-    serviceLabel: serviceLabels[service] || service || propertyLabel,
-    interestType: projectSlug ? 'development' : (interestMap[service] || (propertyId ? 'buy' : '')),
+    serviceLabel: offPlanName ? `${language === 'so' ? 'Guryaha Off-Plan' : 'Off-Plan Homes'} · ${offPlanName}` : (serviceLabels[service] || service || propertyLabel),
+    interestType: offPlanName ? 'buy' : (projectSlug ? 'development' : (interestMap[service] || (propertyId ? 'buy' : ''))),
   }
 
   const handleSubmit = async (data) => {
@@ -54,6 +63,7 @@ export default function Contact() {
       const attribution = getAttribution()
       const { project_location, timeline, ...apiData } = data
       const qualificationNotes = [
+        offPlanName ? `Off-plan home: ${offPlanName}` : '',
         project_location ? `Project / property location: ${project_location}` : '',
         timeline ? `Target timing: ${timeline}` : '',
       ].filter(Boolean)
@@ -76,6 +86,7 @@ export default function Contact() {
         interest_type: apiData.interest_type,
         property_id: propertyId || undefined,
         project: projectSlug || undefined,
+        offplan_model: offPlanSlug || undefined,
         service: service || undefined,
       })
       toast.success(t('contact.success'))
@@ -127,3 +138,4 @@ export default function Contact() {
     </>
   )
 }
+
