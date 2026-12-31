@@ -47,28 +47,28 @@ export default function Hero() {
       <div className="hero-content">
         <p className="hero-company">Degaan Real Estate &amp; Construction</p>
         <h1 className="hero-corporate-title">
-          {language === 'so' ? 'Meelo nolol fiican loo dhisay.' : 'Built for better living.'}
+          {language === 'so' ? 'Gurigaaga xiga, qorshe cad.' : 'Your next home, clearly planned.'}
         </h1>
         <p className="hero-tagline">
           {language === 'so'
-            ? 'Naqshad, dhisme iyo horumarin si taxaddar leh la isugu xidhay—fikrad ilaa meel la isticmaali karo.'
-            : 'Design, construction and development thoughtfully connected—from first idea to finished place.'}
+            ? 'Dooro guri off-plan ah oo dhulkiisu ku jiro qiimaha, ama nala dhis gurigaaga adiga oo dhulkaaga haysta.'
+            : 'Choose a home with land included, or build on your own plot with Degaan.'}
         </p>
 
         <div className="hero-buttons">
           <Link
-            href="/developments"
+            href="/off-plan-homes"
             className="btn-primary"
-            onClick={() => trackAnalyticsEvent('development_explore', { placement: 'hero' })}
+            onClick={() => trackAnalyticsEvent('offplan_explore', { placement: 'hero' })}
           >
-            {language === 'so' ? 'Sahamin mashaariicda' : 'Explore developments'}
+            {language === 'so' ? 'Eeg guryaha off-plan' : 'Explore off-plan homes'}
           </Link>
           <Link
             href="/contact?service=construction"
             className="btn-secondary"
             onClick={() => trackAnalyticsEvent('construction_cta', { placement: 'hero' })}
           >
-            {language === 'so' ? 'Bilow mashruuc' : 'Start a project'}
+            {language === 'so' ? 'Dhis dhulkaaga' : 'Build on your land'}
           </Link>
         </div>
 
