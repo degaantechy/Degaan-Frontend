@@ -172,8 +172,6 @@ export default function Home() {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
       </Head>
 
-      <Hero />
-
       <section className={homeStyles.section} aria-labelledby="offplan-home-title">
         <div className="container">
           <div className={homeStyles.heading}>
@@ -208,6 +206,8 @@ export default function Home() {
           <p className={homeStyles.note}>{c.offPlanNote}</p>
         </div>
       </section>
+
+      <Hero />
 
       <section className="corporate-intro">
         <div className="container corporate-intro-grid">
